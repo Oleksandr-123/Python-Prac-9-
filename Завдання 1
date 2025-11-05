@@ -1,0 +1,17 @@
+import pandas as pd
+
+df = pd.read_csv("Inflation.csv")
+
+print(df)
+
+countries = input("Введіть назви країн через кому: ").split(',')
+
+countries = [c.strip() for c in countries]
+
+result = df[df['Country Name'].isin(countries)]
+
+print(result)
+
+result.to_csv("new_inflation.csv", index=False)
+
+print("Результат збережено у файл new_inflation.csv")
