@@ -1,0 +1,24 @@
+countries = [
+    {"Name": "Ukraine", "Population": 36.7, "Area": 603.5},
+    {"Name": "Poland", "Population": 38.5, "Area": 312.7},
+    {"Name": "Germany", "Population": 84.6, "Area": 357.6},
+    {"Name": "France", "Population": 68.4, "Area": 551.7},
+    {"Name": "Spain", "Population": 47.9, "Area": 505.9},
+    {"Name": "Italy", "Population": 59.0, "Area": 301.3},
+    {"Name": "Netherlands", "Population": 17.8, "Area": 41.5},
+    {"Name": "Belgium", "Population": 11.8, "Area": 30.7},
+    {"Name": "Sweden", "Population": 10.5, "Area": 450.3},
+    {"Name": "Czechia", "Population": 10.9, "Area": 78.9}
+]
+
+max_density = 0
+max_country = ""
+
+for c in countries:
+    d = c["Population"] * 1000 / c["Area"]
+    if d > max_density:
+        max_density = d
+        max_country = c["Name"]
+
+print("Держава з максимальною щільністю населення:", max_country)
+print("Щільність населення =", round(max_density, 2), "осіб/км²")
